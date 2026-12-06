@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAE4D9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="So Apparently...">
+<meta name="description" content="So Apparently... — A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2311100E'/%3E%3Cg fill='none' stroke='%23EDE9E0' stroke-width='2.1' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M13 43 L10 21 L23 31 L32 16 L41 31 L54 21 L51 43 Z'/%3E%3Cline x1='13' y1='48' x2='51' y2='48' stroke='%23C4B393' stroke-width='1.8'/%3E%3C/g%3E%3Ccircle cx='32' cy='12.5' r='1.7' fill='%23C4B393'/%3E%3Ccircle cx='10' cy='17.5' r='1.4' fill='%23EDE9E0'/%3E%3Ccircle cx='54' cy='17.5' r='1.4' fill='%23EDE9E0'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="Apparently (1).png" fetchpriority="high">
+<link rel="apple-touch-icon" href="Apparently (1).png">
+<title>dgyegtfdeydywyhygeyudokqoihygtfaerf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6F4EF;
+  --bg-cover: #EAE4D9;
+  --ink: #181715;
+  --ink-soft: #645F58;
+  --ink-faint: #9E978D;
+  --rule: rgba(24, 23, 21, 0.09);
+  --accent: #A3927B;
+  --selection: rgba(163, 146, 123, 0.24);
+
+  --bg-night: #141210;
+  --bg-cover-night: #181613;
+  --ink-night: #ECE7DF;
+  --ink-soft-night: #B8B1A6;
+  --ink-faint-night: #867F75;
+  --rule-night: rgba(236, 231, 223, 0.12);
+
+  --measure: 36rem;
+  --prose-measure: 27rem;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sig-notice: 'Pinyon Script', cursive;
+  --font-sig-editorial: 'Kuenstler Script', 'KuenstlerScript', 'Alex Brush', 'Pinyon Script', cursive;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+html.is-night {
+  --bg: var(--bg-night);
+  --bg-cover: var(--bg-cover-night);
+  --ink: var(--ink-night);
+  --ink-soft: var(--ink-soft-night);
+  --ink-faint: var(--ink-faint-night);
+  --rule: var(--rule-night);
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100%;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior: none;
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.36s var(--ease),
+    transform 0.42s var(--ease),
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+
+.view.is-cover {
+  background: var(--bg-cover);
+}
+
+.view.is-hidden {
+  display: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    transition: opacity 0.16s ease !important;
+  }
+}
+
+/* ==========================================================================
+   1. OPENING SCREEN — UNCROPPED COVER WITH SOFT EDGE BLEND INTO MATCHING GROUND
+   ========================================================================== */
+.cover-only {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 32px)
+    28px
+    calc(env(safe-area-inset-bottom, 0px) + 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cover-frame {
+  width: 100%;
+  height: 100%;
+  max-width: min(82vw, 23rem);
+  max-height: 82dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .cover-frame {
+    max-width: 25rem;
+  }
+}
+
+.cover-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  content-visibility: always;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ==========================================================================
+   2. MIDDLE PROSE BAND & IMMOVABLE LOWER EDGE
+   ========================================================================== */
+.slip {
+  flex: 1;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  min-height: 0;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 24px)
+    clamp(36px, 11vw, 56px)
+    calc(env(safe-area-inset-bottom, 0px) + 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slip.has-immovable-edge {
+  justify-content: space-between;
+}
+
+.slip-spacer-top {
+  flex: 1 1 auto;
+  min-height: 12px;
+}
+
+.prose-band-middle {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 62dvh;
+  width: min(100%, var(--prose-measure));
+  margin-inline: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  padding: 10px 2px 14px;
+}
+
+.prose-band-middle::-webkit-scrollbar {
+  display: none;
+}
+
+.prose-band-middle.is-prose-scroll {
+  overflow: auto;
+  touch-action: pan-x pan-y;
+}
+
+.slip-list {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.slip-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.22s var(--ease);
+}
+
+.slip-list li:last-child {
+  border-bottom: 0;
+}
+
+.slip-list li:hover {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.slip-list li.is-front-matter {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.slip-list li.is-front-matter:hover {
+  color: var(--ink);
+}
+
+.slip-list li.is-read {
+  color: var(--ink);
+}
+
+.entry-row-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.entry-row-date {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.signet {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-faint);
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.slip-list li.is-read .signet {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   IMMOVABLE LOWER EDGE — COLOPHON & SLIDABLE SUN/MOON PILL
+   ========================================================================== */
+.immovable-edge {
+  flex: 0 0 auto;
+  width: min(100%, var(--prose-measure));
+  margin-inline: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  user-select: none;
+  position: relative;
+  z-index: 5;
+}
+
+.edge-colophon-link {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.edge-colophon-link:hover,
+.edge-colophon-link:focus-visible {
+  color: var(--ink);
+  outline: none;
+}
+
+.celestial-slider {
+  --slide-t: 0;
+  position: relative;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 64px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  opacity: 0.85;
+  transition:
+    opacity 0.25s ease,
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+html.is-night .celestial-slider {
+  --slide-t: 1;
+}
+
+.celestial-slider:hover,
+.celestial-slider:focus-visible {
+  opacity: 1;
+  border-color: var(--accent);
+  outline: none;
+}
+
+.celestial-sign {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  width: 11px;
+  height: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+
+.celestial-sign--sun {
+  color: var(--ink);
+  opacity: calc(1 - var(--slide-t) * 0.55);
+}
+
+.celestial-sign--moon {
+  color: var(--ink-faint);
+  opacity: calc(0.45 + var(--slide-t) * 0.55);
+}
+
+html.is-night .celestial-sign--sun {
+  color: var(--ink-faint);
+}
+
+html.is-night .celestial-sign--moon {
+  color: var(--ink);
+}
+
+.celestial-knob {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  transform: translateX(calc(var(--slide-t) * 40px));
+  transition:
+    transform 0.32s var(--ease),
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.celestial-slider.is-dragging .celestial-knob {
+  transition: none;
+}
+
+/* ==========================================================================
+   3. READING & FRONT-MATTER PROSE + SIGNATURES, WAX SEAL & NORWYN STAMP
+   ========================================================================== */
+.tiny-sig {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  user-select: none;
+}
+
+.tiny-sig--notice {
+  font-family: var(--font-sig-notice);
+}
+
+.tiny-sig--editorial {
+  font-family: var(--font-sig-editorial);
+}
+
+.custody-signoff-row,
+.provenance-signoff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.official-signature-block,
+.archivist-signature-block {
+  min-width: 11rem;
+  flex: 1 1 auto;
+}
+
+.norwyn-wax-seal {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.16), transparent 46%),
+    radial-gradient(circle at 65% 72%, rgba(44, 12, 20, 0.38), transparent 62%),
+    radial-gradient(circle, #8E374B 0%, #6D2334 76%, #571928 100%);
+  border: 1.5px solid rgba(116, 36, 54, 0.72);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 215, 224, 0.22),
+    inset 0 -3px 6px rgba(34, 8, 15, 0.45),
+    0 3px 8px rgba(45, 11, 20, 0.22),
+    0 0 0 3px rgba(130, 44, 63, 0.12);
+  transform: rotate(-7deg);
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  color: rgba(249, 236, 239, 0.92);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+html.is-night .norwyn-wax-seal {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 228, 234, 0.2), transparent 46%),
+    radial-gradient(circle at 65% 72%, rgba(24, 5, 10, 0.48), transparent 62%),
+    radial-gradient(circle, #9E3F55 0%, #7B283C 76%, #611E2E 100%);
+  border-color: rgba(218, 138, 156, 0.48);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 225, 232, 0.24),
+    inset 0 -3px 6px rgba(20, 4, 8, 0.55),
+    0 3px 10px rgba(0, 0, 0, 0.42),
+    0 0 0 3px rgba(176, 86, 108, 0.16);
+}
+
+.norwyn-wax-seal__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 226, 231, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(42, 9, 17, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+}
+
+.norwyn-wax-seal__ring {
+  font-size: 6.4px;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  color: rgba(249, 236, 239, 0.86);
+}
+
+.norwyn-wax-seal__center {
+  font-size: 7.4px;
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  color: rgba(255, 245, 247, 0.96);
+  border-top: 1px solid rgba(247, 226, 231, 0.38);
+  border-bottom: 1px solid rgba(247, 226, 231, 0.38);
+  padding: 3px 2px;
+}
+
+.norwyn-stamp {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 1.5px solid #8C586C;
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+  color: #8C586C;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 0 0 3px rgba(154, 102, 122, 0.12);
+  user-select: none;
+  flex-shrink: 0;
+  padding: 6px;
+  position: relative;
+}
+
+html.is-night .norwyn-stamp {
+  border-color: #C28BA0;
+  color: #C28BA0;
+  box-shadow: 0 0 0 3px rgba(194, 139, 160, 0.14);
+}
+
+.norwyn-stamp__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px dashed rgba(140, 88, 108, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+}
+
+html.is-night .norwyn-stamp__inner {
+  border-color: rgba(194, 139, 160, 0.65);
+}
+
+.norwyn-stamp__ring {
+  font-size: 6.8px;
+  letter-spacing: 0.13em;
+  line-height: 1.25;
+  opacity: 0.9;
+}
+
+.norwyn-stamp__center {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  border-top: 1px solid rgba(140, 88, 108, 0.45);
+  border-bottom: 1px solid rgba(140, 88, 108, 0.45);
+  padding: 3px 2px;
+}
+
+html.is-night .norwyn-stamp__center {
+  border-top-color: rgba(194, 139, 160, 0.45);
+  border-bottom-color: rgba(194, 139, 160, 0.45);
+}
+
+.prose {
+  --page-zoom: 1;
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: calc(19.5px * var(--page-zoom));
+  font-weight: 400;
+  line-height: 1.76;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.5s var(--ease);
+}
+
+html.is-night .prose {
+  color: var(--ink-night);
+}
+
+.prose.is-editorial {
+  font-family: var(--font-sans);
+  font-size: calc(13.5px * var(--page-zoom));
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+html.is-night .prose.is-editorial {
+  color: var(--ink-soft-night);
+}
+
+.prose.is-editorial p {
+  margin: 0 0 calc(1.1rem * var(--page-zoom));
+}
+
+.prose.is-editorial p:last-child {
+  margin-bottom: 0;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose p {
+  margin: 0 0 calc(1.34rem * var(--page-zoom));
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose.is-chapter p:first-of-type::first-letter {
+  font-family: var(--font-serif);
+  float: left;
+  font-size: calc(48px * var(--page-zoom));
+  line-height: 0.84;
+  padding-right: calc(8px * var(--page-zoom));
+  padding-top: 3px;
+  color: var(--ink);
+}
+
+.sign-off {
+  margin-top: 1.75rem !important;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.small-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 26px 0 8px;
+}
+
+hr.scene-break {
+  border: 0;
+  margin: 26px 0;
+  text-align: center;
+}
+
+hr.scene-break::before {
+  content: "·  ·  ·";
+  letter-spacing: 0.4em;
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage" aria-label="So Apparently... — Royal Household File No. 34-B">
+  <section class="view is-cover" id="viewA" aria-live="polite">
+    <div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">
+      <div class="cover-frame">
+        <img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+  <section class="view is-hidden" id="viewB" aria-hidden="true"></section>
+</main>
+
+<script src="chapters.js"></script>
+<script>
+(function(){
+  var viewCurrent = document.getElementById('viewA');
+  var viewIncoming = document.getElementById('viewB');
+  var stageEl = document.getElementById('stage');
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  var OWNER_EMAIL = 'usmanshazaan@gmail.com';
+  var GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(OWNER_EMAIL) + '&su=' + encodeURIComponent('So Apparently... — Reader Note');
+
+  var isTurning = false;
+  var turnTimer = null;
+  var lastTouchTime = 0;
+
+  var pageZoomScale = 1;
+  var MIN_PAGE_ZOOM = 0.85;
+  var MAX_PAGE_ZOOM = 2.2;
+  var pinchState = null;
+
+  var isNightMode = false;
+  var sliderDrag = null;
+  var gesture = null;
+
+  var activeEra = 'elisabeta';
+  var THIRTY_SECONDS_MS = 30 * 1000;
+  var chapterReadTimer = null;
+  var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
+  var memoryReadFallback = [];
+
+  var ENTRY_DATES = [
+    '12 January',
+    '16 January',
+    '29 January',
+    '3 February',
+    '21 February',
+    '22 February',
+    '8 March',
+    '19 March',
+    '2 April',
+    '4 April',
+    '17 April',
+    '6 May',
+    '27 May',
+    '28 May',
+    '11 June',
+    '30 June',
+    '14 July',
+    '15 July',
+    '9 August',
+    '26 August',
+    '3 September',
+    '24 September',
+    '25 September',
+    '13 October',
+    '31 October',
+    '7 November',
+    '8 November',
+    '19 November',
+    '6 December',
+    '18 December'
+  ];
+
+  var CUSTODY_PARAGRAPHS = [
+    'Elisabeta Ecaterina, sometime Princess of Norwyn, is deceased. She held no office and drew no allowance at her death.',
+    'Under the authority of the Royal Secretariat, her papers, including the narrative <em>So Apparently...</em> and the unsent letter found with it, are placed in the custody of the Royal Archives for permanent preservation.'
+  ];
+
+  var CUSTODY_SIGNATURE_HTML = 'Teodor Wray<br>Secretary to the Crown<br>Royal Secretariat of Norwyn';
+  var CUSTODY_TINY_SIG = 'Teodor W';
+
+  var PROVENANCE_PARAGRAPHS = [
+    'The papers in this collection were recovered after the death of Elisabeta Ecaterina, eldest daughter of Her late Majesty Queen Ecaterina and sometime Princess of Norwyn, who died in the forty-first year of the reign of Her Majesty Queen Ileana, at her private residence in the river town where she taught, aged sixty-seven. At twenty-two she had renounced the succession in her own hand. The household announced at the time that her health required a lengthy retirement.',
+    'The papers were found in the modest home she occupied near the school. They comprised four bound volumes, a single unsent letter, a quantity of correspondence, a small number of personal objects, and household accounts of no general interest. The volumes are numbered here in the order of their composition.',
+    'Volume I is a notebook of the ordinary kind, written in two hands. The first three leaves carry a single sentence copied repeatedly, the ink spread where the nib returned to it. The later entries are in a rounder hand.',
+    'Volume II is a schoolmistress\'s copybook. Its front leaves hold lesson notes. At the back is a ruled column of small gifts received, in bread, plums and kindling, kept for many years. Letters were found laid between its pages.',
+    'Volume III is a ledger of the Inspectorate\'s pattern, bound in black cloth, in which extracts from a survey of standing time in the high-forest yards have been copied in pencil, with a column headed WEEKS. Six numbered leaves, 61 to 66, are wanting, and the stubs show that they were cut away with a blade. A marginal note in the copyist\'s hand records the same gap in her source. The leaves have not been found, and the original survey was not among the papers recovered.',
+    '<strong>Volume IV</strong> contains the complete surviving text of a continuous account of her life, titled in her hand <em>So Apparently...</em> and divided into thirty entries. Elisabeta did not specify the calendar years in which the events took place. However, surviving historical records suggest that the events recounted in this volume occurred during the twenty-eighth year of Queen Ecaterina\'s reign. The dates appearing at the beginning of each entry have been retained as found, without the addition of calendar years.',
+    'Narrated in her own voice, it is the longest item in the collection and the only one composed as a connected account of events. It constitutes the principal text of this record, while the other volumes are best understood as its supporting papers. Where it describes events beyond her direct observation, it appears to draw upon the correspondence and household records described below.',
+    'The unsent letter is of several leaves in the rounded hand, folded and refolded until the creases have worn through in places. It is unaddressed and unsigned. It was never sent, and the record does not say for whom it was written. It was found at the back of Volume IV, beneath the last leaf. It is an avowal of love, written after the death of its addressee. The addressee is not named. The letter is undated, and the record does not establish that delivery was intended.',
+    'The correspondence is in several hands. It includes letters in pencil from a joiner at the river siding and from a forewoman of the Whitlow workroom. It also includes letters on plain, unsealed paper from a member of the royal household, which arrive twice a year over a long period and are initialled throughout. In the later correspondence Elisabeta signs herself Beth.',
+    'By authority of the Crown, the surviving documents were transferred to the Royal Archives for examination and preservation. They were ordered and deposited there, and where the records permitted, the letters were transcribed and arranged in chronological order. Undated items have been placed by internal evidence, and each placement is marked.',
+    'By subsequent order of Her Majesty Queen Ileana, the collection was withdrawn from public consultation and returned to restricted custody. No explanation was entered into the public record, and the compiler has not sought one.',
+    'All surviving texts are reproduced as written. Spelling, punctuation and underlining are unaltered. Anything supplied by the compiler appears in square brackets.'
+  ];
+
+  var ARCHIVIST_SIGNATURE_HTML = 'Ansel Mercer<br>Archivist of the Royal Archives<br>Norwyn';
+  var ARCHIVIST_TINY_SIG = 'Ansel M';
+
+  var MATTER_PARAGRAPHS = [
+    'You always go back for something. Gloves, usually. A pen, a book, once an entire sentence you\'d meant to say to someone and only realised on the stairs that you\'d left behind with them. It\'s the most reliable thing you know about yourself, so let\'s start there. It seems as good a place as any.',
+    'The second most reliable thing is that you always knew what you were going to be. Not the way other girls know they\'ll be a doctor or a sailor, with the freedom to change their minds. Other girls were allowed to be wrong about a person, and wrong again the following spring, and to call that growing up. They could fall for the wrong man, regret it, and be forgiven by lunchtime. Nobody expected them to get it right the first time, let alone to get it right on behalf of a kingdom. You noticed that, even then, didn\'t you?',
+    'Yours arrived as a fact, around the age when you were still learning that fire was hot, and it was delivered kindly, usually over cake. <em>You will be Queen one day, Elisabeta.</em> Norwyn had arranged itself around that sentence long before you could spell your own name, and because everyone you loved said it so easily, you took it in just as easily. It was simply what the day was like. It never occurred to you to ask what else had been decided, because everything you\'d asked about so far had turned out to be in good hands.',
+    'You were happy. Say it plainly, because it\'s true. You were loved by people who were good at it. You were protected, fed, taught, forgiven. If anyone had gone looking for a girl with something to complain about, they\'d have walked straight past you, and so would you.',
+    'That was the trouble. It\'s hard to say something is missing when you\'re standing in a room full of everything. You tried it privately a few times, and even in your own head it sounded like asking for a second dessert. So you stopped trying and got very good at the life you\'d been handed. You arrived on time. You remembered names. You learned to hold your face in a way people called composed, and you took that as a compliment. You suspect now it was just an accurate description of someone who had stopped saying things.',
+    'Nobody told you to keep quiet. You just noticed early that agreeing was easier, and that everyone seemed so pleased when you did. Every yes was small and reasonable, and every one of them was yours, which is exactly why it was so hard to object to later. After a while there was nothing in particular you were holding back, because you weren\'t sure what it would have been. Or you were sure, and it had nowhere to go, which in company comes to the same thing.',
+    'The worst part, and you may as well admit it, was that for years you couldn\'t tell which of your wishes were your own. You\'d been so well taught to want what was good for the kingdom that wanting anything else felt like a mistake in your sums. When you did want something, you checked it against what you were supposed to want, and the one that lost was always the one you\'d found on your own.',
+    'You\'re twenty-eight now, and it\'s only lately that you\'ve realised how much of what you believed about your life you never actually checked. Not the big things. The small, solid ones you stood on every day without looking down: what people meant, what they left unsaid, what you wanted as opposed to what you had agreed to want.',
+    'Nothing terrible happened to change that. You almost wish it had. A terrible thing at least has the decency to announce itself.',
+    'What happened was quieter, and you have never said it aloud, not even to yourself. There was a person in it, as there usually is with the quiet things. You had simply been brought up to understand that, for you, it couldn\'t be allowed. You were grateful for that. You still are, and that\'s part of why it\'s so hard to say.',
+    'Apparently there was rather a lot you had left behind, and at least one sentence you never went back for.'
+  ];
+
+  var NAMELESS_LETTER_PARAGRAPHS = [
+    'I have left off my name. You will know the handwriting. It is the round one, from before I was taught to make it smaller and more respectable.',
+    'You once told me I never quite said what I meant. You had been waiting for me to say it for nearly a month, apparently, and I stopped halfway through a sentence because I could not find the rest of it. I remember being annoyed with myself. I remember being annoyed with you, too, although you had done nothing wrong.',
+    'I have found the rest of the sentence now. It is rather late to be saying it, but I have never been particularly good at doing things at the proper time.',
+    'I loved you.',
+    'I did not understand that it was love until there was no one left to tell. Perhaps you understood before I did. You usually noticed things before I was ready to admit they were there.',
+    'I should have said it on the terrace. There was six feet of cold wall between us, and the rag I had torn in two was lying on the stones. I put it where you could reach it without having to reach for me. That was about as brave as I could manage at the time. You took it and bound your hand. Neither of us said anything.',
+    'For years, I remembered the silence more clearly than the wound. I have often wondered what you made of it. I hope you understood. I suspect you did, which is almost worse. I would have preferred to be given the chance to say it badly.',
+    'I keep finding things you left behind. A chair with a new pale rail, so it would stop rocking. A second pencil, placed beside mine without comment. A stove lit in a cold room while I was reading, followed by your complete refusal to discuss it. And the frame built to the height of my elbow, although you were a head taller than I was.',
+    'I used to think you were being considerate. Later, I decided you were simply very particular about your work. I have since considered several other explanations, none of which I can prove. You never made a habit of explaining yourself.',
+    'I never thanked you properly. You never gave me much opportunity to do so, which I realise now may have been deliberate. You wanted me to have things without feeling that I had to repay you. I understood that eventually. It did not stop me feeling that I owed you something.',
+    'I still do, as it happens. I have simply outlived the person to whom I owed it.',
+    'I remember the afternoon with the fleece. I laughed at you, which was unkind, though I maintain that the grey knot was deserving of some criticism. You stood there with your enormous dignity, looking as though you had been personally insulted by the material. Then the corner of your mouth moved.',
+    'I had not laughed like that since I was fourteen. I remember being surprised by the sound of it. I remember you looking at me, and for a little while neither of us seemed to be doing anything important.',
+    'It was the best afternoon I had on the hill. I would give a great deal to have it again. I would not ask for another. I know better than to become greedy.',
+    'I teach now. There are twenty-two children, two stoves and a roof that leaks in one corner. The roof has been repaired twice. It still leaks. I have come to accept that some things are more stubborn than the people employed to fix them.',
+    'I carry the coal low against my leg, the way a boy of fourteen showed me. I light the stoves before the children arrive. Sometimes, when I am kneeling beside a cold grate with ash on my hands, I think of you doing the same thing and pretending not to notice whether I had seen.',
+    'I had seen. I saw rather a lot of things. I was not always clever enough to understand them.',
+    'A girl named Pell has been timing the drip from the roof against a boy\'s watch. She has decided there is not one leak but several. I think she is right. I did not tell her so at once. I wrote her numbers on the board and left the next column without a heading. She stood there looking at it until a boy who says his letters half a beat behind the others offered to go up and investigate.',
+    'I told them I did not know.',
+    'You would have liked Pell. She would have argued with you about the sixteenth of an inch, and I imagine neither of you would have been particularly pleasant about losing.',
+    'I have learned to let children find things out for themselves. I do not always manage it. There are days when I hear myself giving an explanation nobody asked for and have to stop. You would have enjoyed that.',
+    'I was wrong in front of them twice this month. I said so plainly. The room did not fall in, nobody lost faith in me, and the children went on with their work. I did not say that it might have been my mistake. I said it was my mistake.',
+    'I wanted you to know that. I don\'t suppose it would have surprised you.',
+    'Your father wrote to me. He did not say I was wrong. I have read that line more times than I care to admit. I took him your book, the one with the weeks written in your hand. I did not tell him what you said about it. You asked me not to, and I have kept my word.',
+    'I still have the peg. It has checked further, just as he said it would. I keep my hand on it when I cannot sleep. It is a foolish habit, perhaps, but I have acquired worse ones over the years.',
+    'It reminds me of the wall on my first night up the hill. I kept my hand against it in the dark because I needed to know that something was still there. The peg does not comfort me in quite the way I would like. Then again, neither did the wall. It was simply there, and sometimes that was enough.',
+    'I do not know whether I was right to leave. I thought I would know by now. Age has not made me as certain as people promised it would. It has made me more familiar with the number of things a person can do without ever knowing whether they were right.',
+    'You said it would keep. You were not trying to comfort me when you said it. You were telling me what you believed, and you were right.',
+    'It keeps.',
+    'Some nights it keeps very badly.',
+    'You said it was cold. I have thought about those words more than I have thought about most of what came after. I still have no good answer to them. I stayed, which was all I knew how to do. I counted until the numbers became too heavy to carry, and then I stopped.',
+    'I am sorry I could not count any further.',
+    'There are things I have spent a lifetime explaining to myself. There are others I have avoided explaining altogether. I have become rather good at telling the difference, though I cannot say it has made me happier.',
+    'This is the only plain thing I have ever written to you. I had imagined it would be longer. I have also imagined, at various times, that I would be braver. Neither expectation has proved especially useful.',
+    'The bucket is nearly full. I should go and empty it before I forget.',
+    'I loved you.',
+    'Your pencil is nearly gone.'
+  ];
+
+  var COLOPHON_PAGE = {
+    leadParagraphs: [
+      'Written and published by <strong>Queen Usman</strong>. Preserved as Royal Household File No. 34-B.'
+    ],
+    sections: [
+      {
+        subheading: 'Production',
+        paragraphs: [
+          'This book is designed and hosted as a standalone reading archive.',
+          'Typography is set in Cormorant Garamond for narrative text and Inter for archival headers.'
+        ]
+      },
+      {
+        subheading: 'Copyright',
+        paragraphs: [
+          'Copyright © 2026 Queen Usman. All rights reserved.',
+          'This is a work of speculative literary fiction. Any resemblance to actual persons, living or dead, or actual events is purely coincidental.'
+        ]
+      },
+      {
+        subheading: 'Correspondence',
+        paragraphs: [
+          'Reader notes and inquiries may be sent to {{gmail:usmanshazaan@gmail.com}}.'
+        ]
+      }
+    ]
+  };
+
+  var ERA_CHAPTERS = {
+    elisabeta: Array.isArray(window.CHAPTERS_DATA) ? window.CHAPTERS_DATA : []
+  };
+
+  var currentView = { type: 'cover' };
+
+  function getEntryIndexItems(){
+    var eraChapters = ERA_CHAPTERS[activeEra] || [];
+    if(eraChapters.length > 0){
+      return eraChapters.map(function(ch, idx){
+        var fallbackDate = ENTRY_DATES[idx] || '';
+        return {
+          index: idx,
+          id: activeEra + ':' + (ch && ch.number ? ch.number : ('entry-' + (idx + 1))),
+          entryName: 'Entry ' + (idx + 1),
+          dateLabel: (ch && ch.date) ? ch.date : fallbackDate
+        };
+      });
+    }
+    return ENTRY_DATES.map(function(dateStr, idx){
+      return {
+        index: idx,
+        id: activeEra + ':entry-' + (idx + 1),
+        entryName: 'Entry ' + (idx + 1),
+        dateLabel: dateStr
+      };
+    });
+  }
+
+  function isZoomableView(view){
+    return view && (view.type === 'chapter' || view.type === 'folio');
+  }
+
+  function syncThemeColor(view){
+    if(!themeColorMeta) return;
+    if(view.type === 'cover'){
+      themeColorMeta.setAttribute('content', isNightMode ? '#181613' : '#EAE4D9');
+    } else {
+      themeColorMeta.setAttribute('content', isNightMode ? '#141210' : '#F6F4EF');
+    }
+  }
+
+  function renderImmovableEdgeHtml(includeColophon){
+    var sunSvg = (
+      '<svg class="celestial-sign celestial-sign--sun" viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">' +
+        '<circle cx="7" cy="7" r="2.5"></circle>' +
+        '<line x1="7" y1="1.2" x2="7" y2="2.6"></line>' +
+        '<line x1="7" y1="11.4" x2="7" y2="12.8"></line>' +
+        '<line x1="1.2" y1="7" x2="2.6" y2="7"></line>' +
+        '<line x1="11.4" y1="7" x2="12.8" y2="7"></line>' +
+        '<line x1="2.9" y1="2.9" x2="3.9" y2="3.9"></line>' +
+        '<line x1="10.1" y1="10.1" x2="11.1" y2="11.1"></line>' +
+        '<line x1="11.1" y1="2.9" x2="10.1" y2="3.9"></line>' +
+        '<line x1="3.9" y1="10.1" x2="2.9" y2="11.1"></line>' +
+      '</svg>'
+    );
+
+    var moonSvg = (
+      '<svg class="celestial-sign celestial-sign--moon" viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M11.2 8.8A4.6 4.6 0 0 1 5.2 2.8a4.6 4.6 0 1 0 6 6Z"></path>' +
+      '</svg>'
+    );
+
+    return (
+      '<div class="immovable-edge">' +
+        (includeColophon
+          ? '<span class="edge-colophon-link" role="button" tabindex="0" data-folio="colophon">Colophon · File 34-B</span>'
+          : '<span></span>') +
+        '<button type="button" class="celestial-slider" data-celestial-slider aria-label="Slide or click to switch between day and night mode" aria-pressed="' + (isNightMode ? 'true' : 'false') + '">' +
+          sunSvg +
+          '<span class="celestial-knob" aria-hidden="true"></span>' +
+          moonSvg +
+        '</button>' +
+      '</div>'
+    );
+  }
+
+  function setSliderProgress(el, t){
+    var clamped = Math.max(0, Math.min(1, t));
+    el.style.setProperty('--slide-t', clamped.toFixed(3));
+  }
+
+  function syncNightState(){
+    document.documentElement.classList.toggle('is-night', isNightMode);
+    var sliders = document.querySelectorAll('[data-celestial-slider]');
+    for(var i = 0; i < sliders.length; i++){
+      sliders[i].setAttribute('aria-pressed', isNightMode ? 'true' : 'false');
+      sliders[i].style.removeProperty('--slide-t');
+    }
+    syncThemeColor(currentView);
+  }
+
+  function setNightMode(nextNight){
+    isNightMode = Boolean(nextNight);
+    syncNightState();
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function formatProseHtml(text){
+    return esc(text)
+      .replace(/&lt;strong&gt;/g, '<strong>')
+      .replace(/&lt;\/strong&gt;/g, '</strong>')
+      .replace(/&lt;em&gt;/g, '<em>')
+      .replace(/&lt;\/em&gt;/g, '</em>')
+      .replace(/&lt;br&gt;/g, '<br>')
+      .replace(/\{\{gmail:([^}]+)\}\}/g, function(_, addr){
+        var clean = String(addr || '').trim();
+        return '<a href="' + esc(GMAIL_COMPOSE_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(clean) + '</a>';
+      })
+      .replace(/\{\{mailmodal:([^}]+)\}\}/g, function(_, addr){
+        var clean = String(addr || '').trim();
+        return '<a href="' + esc(GMAIL_COMPOSE_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(clean) + '</a>';
+      })
+      .replace(/\{\{mailto:([^|}]+)(?:\|([^}]+))?\}\}/g, function(_, addr, subj){
+        var cleanAddr = String(addr || '').trim();
+        var href = 'mailto:' + cleanAddr;
+        if(subj && String(subj).trim()) href += '?subject=' + encodeURIComponent(String(subj).trim());
+        return '<a href="' + esc(href) + '">' + esc(cleanAddr) + '</a>';
+      })
+      .replace(/\{\{email:([^}]+)\}\}/g, function(_, addr){
+        var clean = String(addr || '').trim();
+        return '<a href="mailto:' + esc(clean) + '">' + esc(clean) + '</a>';
+      })
+      .replace(/&lt;a\s+href="([^"]+)"\s*&gt;([\s\S]*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
+  }
+
+  function getReadChapters(){
+    try {
+      var raw = localStorage.getItem(READ_STORAGE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(Array.isArray(parsed)){
+          memoryReadFallback = parsed.slice();
+          return parsed;
+        }
+      }
+    } catch(e){}
+    return memoryReadFallback.slice();
+  }
+
+  function setReadChapters(list){
+    memoryReadFallback = list.slice();
+    try { localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(list)); } catch(e){}
+  }
+
+  function isChapterRead(chapterId){
+    return getReadChapters().indexOf(chapterId) !== -1;
+  }
+
+  function markChapterAsRead(chapterId){
+    var list = getReadChapters();
+    if(list.indexOf(chapterId) === -1){
+      list.push(chapterId);
+      setReadChapters(list);
+    }
+  }
+
+  function startThirtySecondReadTimer(chapterId){
+    clearTimeout(chapterReadTimer);
+    chapterReadTimer = null;
+    if(!chapterId || isChapterRead(chapterId)) return;
+    chapterReadTimer = setTimeout(function(){
+      markChapterAsRead(chapterId);
+    }, THIRTY_SECONDS_MS);
+  }
+
+  function applyPageZoom(scale, container){
+    var clamped = Math.max(MIN_PAGE_ZOOM, Math.min(MAX_PAGE_ZOOM, scale));
+    pageZoomScale = clamped;
+    var proseEl = (container || viewCurrent).querySelector('.prose');
+    if(proseEl) proseEl.style.setProperty('--page-zoom', clamped.toFixed(3));
+  }
+
+  function getTouchDistance(t1, t2){
+    var dx = t1.clientX - t2.clientX;
+    var dy = t1.clientY - t2.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function renderViewHtml(view){
+    if(view.type === 'cover'){
+      return (
+        '<div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">' +
+          '<div class="cover-frame">' +
+            '<img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    if(view.type === 'index'){
+      var entryItems = getEntryIndexItems();
+      var entryRows = entryItems.map(function(entry){
+        var isRead = isChapterRead(entry.id);
+        return (
+          '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + entry.index + '">' +
+            '<span class="entry-row-label">' +
+              '<span>' + esc(entry.entryName) + '</span>' +
+              '<span class="entry-row-date">' + esc(entry.dateLabel) + '</span>' +
+            '</span>' +
+            '<span class="signet" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
+          '</li>'
+        );
+      }).join('');
+
+      return (
+        '<div class="slip has-immovable-edge">' +
+          '<div class="slip-spacer-top" aria-hidden="true"></div>' +
+          '<div class="prose-band-middle">' +
+            '<ul class="slip-list">' +
+              '<li class="is-front-matter" data-folio="custody"><span>Notice of Custody</span></li>' +
+              '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Editorial Record</span></li>' +
+              '<li class="is-front-matter" data-folio="matter"><span>A Rather Personal Matter</span></li>' +
+              '<li class="is-front-matter" data-folio="nameless-letter"><span>The Letter Without a Name</span></li>' +
+              entryRows +
+            '</ul>' +
+          '</div>' +
+          '<div class="slip-spacer-top" aria-hidden="true"></div>' +
+          renderImmovableEdgeHtml(true) +
+        '</div>'
+      );
+    }
+
+    if(view.type === 'folio'){
+      if(view.id === 'custody'){
+        var custodyParas = CUSTODY_PARAGRAPHS.map(function(p){
+          return '<p>' + formatProseHtml(p) + '</p>';
+        }).join('');
+
+        return (
+          '<div class="slip">' +
+            '<div class="prose-band-middle is-prose-scroll">' +
+              '<div class="prose is-editorial">' +
+                custodyParas +
+                '<div class="custody-signoff-row">' +
+                  '<div class="official-signature-block" data-custody-signature>' +
+                    '<p>' + formatProseHtml(CUSTODY_SIGNATURE_HTML) + '</p>' +
+                    '<div class="tiny-sig tiny-sig--notice" aria-label="Signature Teodor W">' + esc(CUSTODY_TINY_SIG) + '</div>' +
+                  '</div>' +
+                  '<div class="norwyn-wax-seal" aria-label="Royal Secretariat of Norwyn — In Custody of the Crown — Sealed by Authority">' +
+                    '<div class="norwyn-wax-seal__inner">' +
+                      '<span class="norwyn-wax-seal__ring">ROYAL SECRETARIAT<br>OF NORWYN</span>' +
+                      '<span class="norwyn-wax-seal__center">IN CUSTODY OF<br>THE CROWN</span>' +
+                      '<span class="norwyn-wax-seal__ring">SEALED BY<br>AUTHORITY</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if(view.id === 'provenance'){
+        var provParas = PROVENANCE_PARAGRAPHS.map(function(p){
+          return '<p>' + formatProseHtml(p) + '</p>';
+        }).join('');
+
+        return (
+          '<div class="slip">' +
+            '<div class="prose-band-middle is-prose-scroll">' +
+              '<div class="prose is-editorial">' +
+                provParas +
+                '<div class="provenance-signoff-row">' +
+                  '<div class="archivist-signature-block" data-archivist-signature>' +
+                    '<p>' + formatProseHtml(ARCHIVIST_SIGNATURE_HTML) + '</p>' +
+                    '<div class="tiny-sig tiny-sig--editorial" aria-label="Signature Ansel M">' + esc(ARCHIVIST_TINY_SIG) + '</div>' +
+                  '</div>' +
+                  '<div class="norwyn-stamp" aria-label="Royal Archives of Norwyn — Received and Entered — Deposited in Permanent Record">' +
+                    '<div class="norwyn-stamp__inner">' +
+                      '<span class="norwyn-stamp__ring">ROYAL ARCHIVES<br>OF NORWYN</span>' +
+                      '<span class="norwyn-stamp__center">RECEIVED AND<br>ENTERED</span>' +
+                      '<span class="norwyn-stamp__ring">DEPOSITED IN<br>PERMANENT RECORD</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if(view.id === 'matter'){
+        var paras = MATTER_PARAGRAPHS.map(function(p){
+          return '<p>' + formatProseHtml(p) + '</p>';
+        }).join('');
+
+        return (
+          '<div class="slip">' +
+            '<div class="prose-band-middle is-prose-scroll">' +
+              '<div class="prose">' +
+                paras +
+                '<p class="sign-off">- Elisabeta</p>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if(view.id === 'nameless-letter'){
+        var letterParas = NAMELESS_LETTER_PARAGRAPHS.map(function(p){
+          return '<p>' + formatProseHtml(p) + '</p>';
+        }).join('');
+
+        return (
+          '<div class="slip">' +
+            '<div class="prose-band-middle is-prose-scroll">' +
+              '<div class="prose">' +
+                letterParas +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if(view.id === 'colophon'){
+        var lead = COLOPHON_PAGE.leadParagraphs.map(function(p){
+          return '<p>' + formatProseHtml(p) + '</p>';
+        }).join('');
+        var secs = COLOPHON_PAGE.sections.map(function(sec){
+          return (
+            '<h2 class="small-label">' + esc(sec.subheading) + '</h2>' +
+            sec.paragraphs.map(function(p){ return '<p>' + formatProseHtml(p) + '</p>'; }).join('')
+          );
+        }).join('');
+
+        return (
+          '<div class="slip has-immovable-edge">' +
+            '<div class="slip-spacer-top" aria-hidden="true"></div>' +
+            '<div class="prose-band-middle is-prose-scroll">' +
+              '<div class="prose">' + lead + secs + '</div>' +
+            '</div>' +
+            '<div class="slip-spacer-top" aria-hidden="true"></div>' +
+            renderImmovableEdgeHtml(false) +
+          '</div>'
+        );
+      }
+    }
+
+    if(view.type === 'chapter'){
+      var era = view.era || activeEra;
+      var list = ERA_CHAPTERS[era] || [];
+      var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
+      var ch = list[clamped];
+      var bodyHtml = (ch.paragraphs || []).map(function(p){
+        if(String(p).trim() === '---') return '<hr class="scene-break" aria-hidden="true">';
+        return '<p>' + formatProseHtml(p) + '</p>';
+      }).join('');
+
+      return (
+        '<div class="slip">' +
+          '<div class="prose-band-middle is-prose-scroll">' +
+            '<div class="prose is-chapter">' + bodyHtml + '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    return '';
+  }
+
+  function onViewEntered(view){
+    clearTimeout(chapterReadTimer);
+    chapterReadTimer = null;
+    pinchState = null;
+    syncNightState();
+
+    var scroller = viewCurrent.querySelector('.prose-band-middle');
+    if(scroller) scroller.scrollTop = 0;
+
+    if(isZoomableView(view)){
+      applyPageZoom(1, viewCurrent);
+    } else {
+      pageZoomScale = 1;
+    }
+
+    if(view.type === 'chapter'){
+      var era = view.era || activeEra;
+      var list = ERA_CHAPTERS[era] || [];
+      var idx = Math.max(0, Math.min(list.length - 1, view.index || 0));
+      var ch = list[idx];
+      var readId = ch && ch.number ? (era + ':' + ch.number) : (era + ':entry-' + (idx + 1));
+      startThirtySecondReadTimer(readId);
+    }
+  }
+
+  function goTo(targetView, direction){
+    if(!targetView || isTurning) return;
+    isTurning = true;
+    clearTimeout(turnTimer);
+    clearTimeout(chapterReadTimer);
+
+    viewIncoming.innerHTML = renderViewHtml(targetView);
+    viewIncoming.classList.toggle('is-cover', targetView.type === 'cover');
+    viewIncoming.classList.remove('is-hidden');
+    viewIncoming.removeAttribute('aria-hidden');
+
+    var dy = direction === 'down' ? '-16px' : '16px';
+    viewIncoming.style.transition = 'none';
+    viewIncoming.style.opacity = '0';
+    viewIncoming.style.transform = 'translate3d(0,' + dy + ',0)';
+
+    void viewIncoming.offsetWidth;
+
+    viewCurrent.style.opacity = '0';
+    viewCurrent.style.transform = 'translate3d(0,' + (direction === 'down' ? '10px' : '-10px') + ',0)';
+
+    viewIncoming.style.transition = '';
+    viewIncoming.style.opacity = '1';
+    viewIncoming.style.transform = 'translate3d(0,0,0)';
+
+    turnTimer = setTimeout(function(){
+      var prev = viewCurrent;
+      viewCurrent = viewIncoming;
+      viewIncoming = prev;
+
+      viewCurrent.setAttribute('aria-live', 'polite');
+      viewIncoming.classList.add('is-hidden');
+      viewIncoming.setAttribute('aria-hidden', 'true');
+      viewIncoming.removeAttribute('aria-live');
+      viewIncoming.innerHTML = '';
+      viewIncoming.style.opacity = '';
+      viewIncoming.style.transform = '';
+
+      currentView = targetView;
+      isTurning = false;
+      onViewEntered(currentView);
+    }, 410);
+  }
+
+  function handleTap(target){
+    if(isTurning || pinchState || !target) return;
+    var el = target.nodeType === 1 ? target : target.parentElement;
+    if(!el || el.closest('a[href]')) return;
+
+    if(el.closest('[data-celestial-slider]')){
+      setNightMode(!isNightMode);
+      return;
+    }
+
+    if(currentView.type === 'cover'){
+      goTo({ type: 'index' }, 'up');
+      return;
+    }
+
+    if(currentView.type === 'index'){
+      var folioItem = el.closest('[data-folio]');
+      if(folioItem){
+        goTo({ type: 'folio', id: folioItem.getAttribute('data-folio') }, 'up');
+        return;
+      }
+      var chapterItem = el.closest('[data-chapter-index]');
+      if(chapterItem){
+        var idx = parseInt(chapterItem.getAttribute('data-chapter-index'), 10) || 0;
+        goTo({ type: 'chapter', era: activeEra, index: idx }, 'up');
+        return;
+      }
+      return;
+    }
+
+    if(currentView.type === 'chapter' || currentView.type === 'folio'){
+      if(!el.closest('.immovable-edge')){
+        goTo({ type: 'index' }, 'down');
+      }
+    }
+  }
+
+  function handleHorizontalSwipe(dx, originTarget){
+    if(isTurning || pinchState) return;
+    if(Math.abs(dx) <= 42) return;
+
+    if(originTarget){
+      var el = originTarget.nodeType === 1 ? originTarget : originTarget.parentElement;
+      if(el && el.closest('[data-celestial-slider]')){
+        setNightMode(!isNightMode);
+        return;
+      }
+    }
+
+    if(currentView.type === 'cover'){
+      goTo({ type: 'index' }, 'up');
+      return;
+    }
+
+    if(currentView.type === 'index'){
+      if(originTarget){
+        var rowEl = originTarget.nodeType === 1 ? originTarget : originTarget.parentElement;
+        var folioItem = rowEl ? rowEl.closest('[data-folio]') : null;
+        if(folioItem){
+          goTo({ type: 'folio', id: folioItem.getAttribute('data-folio') }, 'up');
+          return;
+        }
+        var chapterItem = rowEl ? rowEl.closest('[data-chapter-index]') : null;
+        if(chapterItem){
+          var idx = parseInt(chapterItem.getAttribute('data-chapter-index'), 10) || 0;
+          goTo({ type: 'chapter', era: activeEra, index: idx }, 'up');
+          return;
+        }
+      }
+      if(dx > 42){
+        goTo({ type: 'cover' }, 'down');
+      } else {
+        goTo({ type: 'folio', id: 'custody' }, 'up');
+      }
+      return;
+    }
+
+    if(currentView.type === 'chapter' || currentView.type === 'folio'){
+      goTo({ type: 'index' }, 'down');
+    }
+  }
+
+  function getEventTargetEl(e){
+    var t = e.target;
+    if(!t) return null;
+    return t.nodeType === 1 ? t : t.parentElement;
+  }
+
+  var rootListenerTarget = stageEl || document;
+
+  /* Slidable Sun/Moon Pill Drag + Click (works cleanly for both mouse and touch) */
+  rootListenerTarget.addEventListener('pointerdown', function(e){
+    if(isTurning || pinchState) return;
+    var targetEl = getEventTargetEl(e);
+    var sliderEl = targetEl ? targetEl.closest('[data-celestial-slider]') : null;
+    if(sliderEl){
+      if(e.pointerType === 'mouse' && e.button !== 0) return;
+      var rect = sliderEl.getBoundingClientRect();
+      var travel = Math.max(1, rect.width - 24);
+      sliderDrag = {
+        el: sliderEl,
+        startX: e.clientX,
+        travel: travel,
+        t: isNightMode ? 1 : 0,
+        moved: false
+      };
+      sliderEl.classList.add('is-dragging');
+      return;
+    }
+
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    gesture = {
+      x: e.clientX,
+      y: e.clientY,
+      lastY: e.clientY,
+      target: targetEl || e.target,
+      lock: null,
+      scrolled: false
+    };
+  }, { passive: true });
+
+  /* Touch & Pointer Gestures (Scroll + Swipe + Celestial Slide) */
+  rootListenerTarget.addEventListener('pointermove', function(e){
+    if(sliderDrag){
+      var dxSlide = e.clientX - sliderDrag.startX;
+      if(Math.abs(dxSlide) > 4){
+        sliderDrag.moved = true;
+      }
+      var base = isNightMode ? 1 : 0;
+      var nextT = Math.max(0, Math.min(1, base + dxSlide / sliderDrag.travel));
+      sliderDrag.t = nextT;
+      setSliderProgress(sliderDrag.el, nextT);
+      return;
+    }
+
+    if(!gesture || isTurning || pinchState) return;
+    var dx = e.clientX - gesture.x;
+    var dy = e.clientY - gesture.y;
+    var stepY = e.clientY - gesture.lastY;
+    gesture.lastY = e.clientY;
+
+    if(!gesture.lock && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
+      gesture.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+    }
+
+    if(gesture.lock === 'y'){
+      var scroller = viewCurrent.querySelector('.prose-band-middle');
+      if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+        scroller.scrollTop -= stepY;
+        gesture.scrolled = true;
+      }
+    }
+  }, { passive: true });
+
+  rootListenerTarget.addEventListener('pointerup', function(e){
+    var isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+    if(isTouch) lastTouchTime = Date.now();
+
+    if(sliderDrag){
+      var sd = sliderDrag;
+      sliderDrag = null;
+      sd.el.classList.remove('is-dragging');
+      if(sd.moved){
+        setNightMode(sd.t >= 0.5);
+      } else {
+        setNightMode(!isNightMode);
+      }
+      return;
+    }
+
+    if(!gesture) return;
+    var g = gesture;
+    gesture = null;
+
+    var dx = e.clientX - g.x;
+    var dy = e.clientY - g.y;
+
+    if(g.lock === 'x' && Math.abs(dx) > 42){
+      handleHorizontalSwipe(dx, g.target);
+      return;
+    }
+
+    if(g.scrolled) return;
+
+    if(Math.abs(dx) < 12 && Math.abs(dy) < 12){
+      handleTap(g.target);
+    }
+  }, { passive: true });
+
+  rootListenerTarget.addEventListener('click', function(e){
+    if(Date.now() - lastTouchTime < 650 || pinchState) return;
+    var targetEl = getEventTargetEl(e) || e.target;
+    if(targetEl && targetEl.closest && targetEl.closest('[data-celestial-slider]')){
+      setNightMode(!isNightMode);
+      return;
+    }
+    handleTap(targetEl);
+  });
+
+  /* Two-finger pinch-to-zoom on open folio and chapter pages */
+  rootListenerTarget.addEventListener('touchstart', function(e){
+    if(isZoomableView(currentView) && e.touches.length === 2){
+      gesture = null;
+      pinchState = {
+        dist: Math.max(10, getTouchDistance(e.touches[0], e.touches[1])),
+        scale: pageZoomScale
+      };
+    }
+  }, { passive: true });
+
+  rootListenerTarget.addEventListener('touchmove', function(e){
+    if(pinchState && isZoomableView(currentView) && e.touches.length === 2){
+      e.preventDefault();
+      var d = getTouchDistance(e.touches[0], e.touches[1]);
+      applyPageZoom(pinchState.scale * (d / pinchState.dist), viewCurrent);
+    }
+  }, { passive: false });
+
+  rootListenerTarget.addEventListener('touchend', function(e){
+    if(pinchState && e.touches.length < 2) pinchState = null;
+  }, { passive: true });
+
+  /* Wheel & Keyboard Navigation */
+  document.addEventListener('wheel', function(e){
+    if(isTurning) return;
+    if(isZoomableView(currentView) && (e.ctrlKey || e.metaKey)){
+      e.preventDefault();
+      applyPageZoom(pageZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), viewCurrent);
+      return;
+    }
+    var scroller = viewCurrent.querySelector('.prose-band-middle');
+    if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+      scroller.scrollTop += e.deltaY;
+    }
+  }, { passive: false });
+
+  document.addEventListener('keydown', function(e){
+    if(isTurning) return;
+    var scroller = viewCurrent.querySelector('.prose-band-middle');
+
+    if((e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+      e.preventDefault();
+      scroller.scrollBy({ top: e.key === 'PageDown' ? scroller.clientHeight * 0.8 : 96, behavior: 'smooth' });
+      return;
+    }
+    if((e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+      e.preventDefault();
+      scroller.scrollBy({ top: e.key === 'PageUp' ? -scroller.clientHeight * 0.8 : -96, behavior: 'smooth' });
+      return;
+    }
+
+    if(currentView.type === 'cover' && (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowUp')){
+      goTo({ type: 'index' }, 'up');
+      return;
+    }
+
+    if((currentView.type === 'chapter' || currentView.type === 'folio') && (e.key === 'Escape' || e.key === 'ArrowLeft')){
+      goTo({ type: 'index' }, 'down');
+      return;
+    }
+
+    if(currentView.type === 'index' && (e.key === 'Escape' || e.key === 'ArrowLeft')){
+      goTo({ type: 'cover' }, 'down');
+    }
+  });
+
+  syncNightState();
+})();
+</script>
+</body>
+</html>
