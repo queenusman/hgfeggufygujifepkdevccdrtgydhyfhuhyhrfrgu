@@ -727,6 +727,7 @@ hr.scene-break::before {
   var chapterReadTimer = null;
   var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
   var memoryReadFallback = [];
+  var lastIndexAnchor = null;
 
   var ENTRY_DATES = [
     '12 January',
@@ -1051,6 +1052,33 @@ hr.scene-break::before {
     return Math.sqrt(dx * dx + dy * dy);
   }
 
+  function setAnchorForView(view){
+    if(!view) return;
+    if(view.type === 'chapter'){
+      lastIndexAnchor = '[data-chapter-index="' + Math.max(0, view.index || 0) + '"]';
+    } else if(view.type === 'folio' && view.id){
+      lastIndexAnchor = '[data-folio="' + view.id + '"]';
+    } else if(view.type === 'cover'){
+      lastIndexAnchor = null;
+    }
+  }
+
+  function scrollIndexToAnchor(scroller){
+    if(!scroller) return;
+    if(!lastIndexAnchor){
+      scroller.scrollTop = 0;
+      return;
+    }
+    var targetRow = scroller.querySelector(lastIndexAnchor);
+    if(!targetRow){
+      scroller.scrollTop = 0;
+      return;
+    }
+    var desiredTop = targetRow.offsetTop - (scroller.clientHeight - targetRow.offsetHeight) / 2;
+    var maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    scroller.scrollTop = Math.max(0, Math.min(maxScroll, desiredTop));
+  }
+
   function renderViewHtml(view){
     if(view.type === 'cover'){
       return (
@@ -1240,7 +1268,13 @@ hr.scene-break::before {
     syncNightState();
 
     var scroller = viewCurrent.querySelector('.prose-band-middle');
-    if(scroller) scroller.scrollTop = 0;
+    if(scroller){
+      if(view.type === 'index'){
+        scrollIndexToAnchor(scroller);
+      } else {
+        scroller.scrollTop = 0;
+      }
+    }
 
     if(isZoomableView(view)){
       applyPageZoom(1, viewCurrent);
@@ -1263,8 +1297,13 @@ hr.scene-break::before {
     isTurning = true;
     clearTimeout(turnTimer);
     clearTimeout(chapterReadTimer);
+    setAnchorForView(targetView);
 
     viewIncoming.innerHTML = renderViewHtml(targetView);
+    if(targetView.type === 'index'){
+      var incomingScroller = viewIncoming.querySelector('.prose-band-middle');
+      scrollIndexToAnchor(incomingScroller);
+    }
     viewIncoming.classList.toggle('is-cover', targetView.type === 'cover');
     viewIncoming.classList.remove('is-hidden');
     viewIncoming.removeAttribute('aria-hidden');
