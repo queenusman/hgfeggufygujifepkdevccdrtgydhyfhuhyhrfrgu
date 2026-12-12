@@ -1329,6 +1329,7 @@ hr.scene-break::before {
         goTo({ type: 'chapter', era: activeEra, index: idx }, 'up');
         return;
       }
+      goTo({ type: 'cover' }, 'down');
       return;
     }
 
@@ -1371,11 +1372,7 @@ hr.scene-break::before {
           return;
         }
       }
-      if(dx > 42){
-        goTo({ type: 'cover' }, 'down');
-      } else {
-        goTo({ type: 'folio', id: 'custody' }, 'up');
-      }
+      goTo({ type: 'cover' }, 'down');
       return;
     }
 
