@@ -1063,17 +1063,22 @@ hr.scene-break::before {
     }
   }
 
-  function scrollIndexToAnchor(scroller){
+  function applyIndexScroll(container){
+    if(!container) return;
+    var scroller = container.querySelector('.prose-band-middle');
     if(!scroller) return;
+
     if(!lastIndexAnchor){
       scroller.scrollTop = 0;
       return;
     }
+
     var targetRow = scroller.querySelector(lastIndexAnchor);
     if(!targetRow){
       scroller.scrollTop = 0;
       return;
     }
+
     var desiredTop = targetRow.offsetTop - (scroller.clientHeight - targetRow.offsetHeight) / 2;
     var maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
     scroller.scrollTop = Math.max(0, Math.min(maxScroll, desiredTop));
@@ -1267,13 +1272,14 @@ hr.scene-break::before {
     pinchState = null;
     syncNightState();
 
-    var scroller = viewCurrent.querySelector('.prose-band-middle');
-    if(scroller){
-      if(view.type === 'index'){
-        scrollIndexToAnchor(scroller);
-      } else {
-        scroller.scrollTop = 0;
-      }
+    if(view.type === 'index'){
+      applyIndexScroll(viewCurrent);
+      requestAnimationFrame(function(){
+        applyIndexScroll(viewCurrent);
+      });
+    } else {
+      var scroller = viewCurrent.querySelector('.prose-band-middle');
+      if(scroller) scroller.scrollTop = 0;
     }
 
     if(isZoomableView(view)){
@@ -1300,13 +1306,13 @@ hr.scene-break::before {
     setAnchorForView(targetView);
 
     viewIncoming.innerHTML = renderViewHtml(targetView);
-    if(targetView.type === 'index'){
-      var incomingScroller = viewIncoming.querySelector('.prose-band-middle');
-      scrollIndexToAnchor(incomingScroller);
-    }
     viewIncoming.classList.toggle('is-cover', targetView.type === 'cover');
     viewIncoming.classList.remove('is-hidden');
     viewIncoming.removeAttribute('aria-hidden');
+
+    if(targetView.type === 'index'){
+      applyIndexScroll(viewIncoming);
+    }
 
     var dy = direction === 'down' ? '-16px' : '16px';
     viewIncoming.style.transition = 'none';
@@ -1314,6 +1320,10 @@ hr.scene-break::before {
     viewIncoming.style.transform = 'translate3d(0,' + dy + ',0)';
 
     void viewIncoming.offsetWidth;
+
+    if(targetView.type === 'index'){
+      applyIndexScroll(viewIncoming);
+    }
 
     viewCurrent.style.opacity = '0';
     viewCurrent.style.transform = 'translate3d(0,' + (direction === 'down' ? '10px' : '-10px') + ',0)';
